@@ -16,6 +16,8 @@ from cognee.modules.users.methods import get_default_user
 from cognee.modules.data.methods import get_authorized_existing_datasets
 from cognee.context_global_variables import set_database_global_context_variables
 
+from typing import Dict, Any
+
 from cognee.api.v1.exceptions import (
     DocumentNotFoundError,
     DatasetNotFoundError,
@@ -30,7 +32,7 @@ async def delete(
     dataset_id: UUID,
     mode: str = "soft",
     user: User = None,
-):
+) -> Dict[str, Any]:
     """Delete data by its ID from the specified dataset.
 
     Args:
@@ -92,7 +94,7 @@ async def delete(
     return await delete_single_document(data_id, dataset.id, mode)
 
 
-async def delete_single_document(data_id: str, dataset_id: UUID = None, mode: str = "soft"):
+async def delete_single_document(data_id: str, dataset_id: UUID = None, mode: str = "soft") -> Dict[str, Any]:
     """Delete a single document by its content hash."""
 
     # Delete from graph database
@@ -215,7 +217,7 @@ async def delete_single_document(data_id: str, dataset_id: UUID = None, mode: st
     }
 
 
-async def delete_document_subgraph(document_id: str, mode: str = "soft"):
+async def delete_document_subgraph(document_id: str, mode: str = "soft") -> Dict[str, Any]:
     """Delete a document and all its related nodes in the correct order."""
     graph_db = await get_graph_engine()
     subgraph = await graph_db.get_document_subgraph(document_id)
