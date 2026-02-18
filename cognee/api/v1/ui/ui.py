@@ -23,7 +23,7 @@ logger = get_logger()
 
 def _stream_process_output(
     process: subprocess.Popen, stream_name: str, prefix: str, color_code: str = ""
-) -> threading.Thread:
+) -> threading.Thread: 
     """
     Stream output from a process with a prefix to identify the source.
 

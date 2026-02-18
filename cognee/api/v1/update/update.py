@@ -5,6 +5,7 @@ from cognee.modules.users.models import User
 from cognee.api.v1.delete import delete
 from cognee.api.v1.add import add
 from cognee.api.v1.cognify import cognify
+from cognee.modules.pipelines.models.PipelineRunInfo import PipelineRunInfo
 
 
 async def update(
@@ -17,7 +18,7 @@ async def update(
     graph_db_config: dict = None,
     preferred_loaders: dict[str, dict[str, Any]] = None,
     incremental_loading: bool = True,
-):
+)-> PipelineRunInfo:
     """
     Update existing data in Cognee.
 

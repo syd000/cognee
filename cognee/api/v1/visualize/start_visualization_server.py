@@ -1,7 +1,7 @@
 from cognee.shared.utils import start_visualization_server
+from typing import Callable
 
-
-def visualization_server(port):
+def visualization_server(port) -> Callable:
     """
     Start a visualization server on the specified port.
 
